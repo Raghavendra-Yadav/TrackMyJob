@@ -93,7 +93,7 @@ export default function SignIn() {
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <Label htmlFor="password" className="text-sm font-medium text-foreground">Password</Label>
-                <Link href="#" className="text-xs text-primary hover:text-primary/80 hover:underline">Forgot password?</Link>
+                <Link href="/forgot-password" className="text-xs text-primary hover:text-primary/80 hover:underline">Forgot password?</Link>
               </div>
               <Input
                 id="password"

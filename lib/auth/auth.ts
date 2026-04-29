@@ -21,6 +21,14 @@ export const auth = betterAuth({
   },
   emailAndPassword: {
     enabled: true,
+    sendResetPassword: async ({ user, url, token: _token }, _request) => {
+      // In a real application, you would send an email using Resend, Nodemailer, etc.
+      // For now, we will log the reset URL to the console so it can be accessed in development.
+      console.log(`\n\n-----------------------------------------`);
+      console.log(`Password reset requested for: ${user.email}`);
+      console.log(`Reset URL: ${url}`);
+      console.log(`-----------------------------------------\n\n`);
+    },
   },
   databaseHooks: {
     user: {

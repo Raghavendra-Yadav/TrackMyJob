@@ -5,3 +5,6 @@ export const authClient = createAuthClient({
 });
 
 export const { signIn, signUp, signOut, useSession } = authClient;
+export const forgetPassword = (authClient as any).forgetPassword;
+export const resetPassword = (authClient as any).resetPassword;
+
