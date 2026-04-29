@@ -1,6 +1,7 @@
 import { getSession } from "@/lib/auth/auth";
 import connectDB from "@/lib/db";
 import { Board } from "@/lib/models";
+import { initializeUserBoard } from "@/lib/init-user-board";
 import { redirect } from "next/navigation";
 import KanbanBoard from "@/components/kanban-board";
 import { Suspense } from "react";
@@ -8,7 +9,7 @@ import { Suspense } from "react";
 async function getBoard(userId: string) {
   await connectDB();
 
-  const boardDoc = await Board.findOne({
+  let boardDoc = await Board.findOne({
     userId: userId,
     name: "Job Hunt",
   }).populate({
@@ -18,11 +19,15 @@ async function getBoard(userId: string) {
     },
   });
 
-  if (!boardDoc) return null;
+  if (!boardDoc) {
+    await initializeUserBoard(userId);
+    boardDoc = await Board.findOne({ userId, name: "Job Hunt" }).populate({
+      path: "columns",
+      populate: { path: "jobApplications" },
+    });
+  }
 
-  const board = JSON.parse(JSON.stringify(boardDoc));
-
-  return board;
+  return JSON.parse(JSON.stringify(boardDoc));
 }
 
 async function DashboardPage() {

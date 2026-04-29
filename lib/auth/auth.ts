@@ -1,17 +1,13 @@
 import { betterAuth } from "better-auth";
-import { mongodbAdapter } from "better-auth/adapters/mongodb";
+import { prismaAdapter } from "better-auth/adapters/prisma";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { prisma } from "../prisma";
 import { initializeUserBoard } from "../init-user-board";
-import connectDB from "../db";
-
-const mongooseInstance = await connectDB();
-const client = mongooseInstance.connection.getClient();
-const db = client.db();
 
 export const auth = betterAuth({
-  database: mongodbAdapter(db, {
-    client,
+  database: prismaAdapter(prisma, {
+    provider: "postgresql",
   }),
   session: {
     cookieCache: {
@@ -22,8 +18,6 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     sendResetPassword: async ({ user, url, token: _token }, _request) => {
-      // In a real application, you would send an email using Resend, Nodemailer, etc.
-      // For now, we will log the reset URL to the console so it can be accessed in development.
       console.log(`\n\n-----------------------------------------`);
       console.log(`Password reset requested for: ${user.email}`);
       console.log(`Reset URL: ${url}`);
